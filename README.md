@@ -19,7 +19,7 @@ Alle Folien liegen in [`lib/slides.ts`](./lib/slides.ts). Für jede Folie könne
 - `title`: große Überschrift; `\n` erzeugt einen Zeilenumbruch
 - `subtitle` und `copy`: ergänzender Text
 - `image`: URL oder später ein lokaler Pfad wie `/images/januar.jpg`
-- `images`: optional mehrere Bilder für eine Collage im `gallery`-Layout
+- `images`: mehrere Bilder für die Collage des Slides; je nach Anzahl wird das Layout automatisch angepasst
 - `layout`: `opening`, `feature`, `gallery` oder `closing`
 - `accent`: Farbe des Kapitels
 
@@ -33,7 +33,7 @@ Für lokale Fotos einfach einen Ordner `public/images` anlegen und die Bilder mi
 - Klick auf die Fortschrittsbalken
 - Auf Mobilgeräten wischen
 
-Die Präsentation läuft automatisch weiter. Über den Pause-Knopf oben rechts kann die automatische Wiedergabe angehalten werden.
+Die Präsentation wechselt nicht automatisch. Die Navigation erfolgt bewusst manuell per Pfeiltasten, Buttons oder Swipe.
 
 ## Vercel
 
