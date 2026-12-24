@@ -9,7 +9,6 @@ function Arrow({ direction }: { direction: "left" | "right" }) {
 
 export default function Home() {
   const [active, setActive] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const touchStart = useRef<number | null>(null);
   const current = slides[active];
   const photos = current.images ?? [{ src: current.image, alt: current.imageAlt }];
@@ -38,12 +37,6 @@ export default function Home() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [goTo, next, previous]);
-
-  useEffect(() => {
-    if (isPaused || active === slides.length - 1) return;
-    const timer = window.setTimeout(next, 12000);
-    return () => window.clearTimeout(timer);
-  }, [active, isPaused, next]);
 
   const handleTouchStart = (event: React.TouchEvent) => {
     touchStart.current = event.changedTouches[0].clientX;
@@ -74,9 +67,6 @@ export default function Home() {
         </button>
         <div className="topbar-meta">
           <span>{String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
-          <button className="pause-button" onClick={() => setIsPaused((paused) => !paused)} aria-label={isPaused ? "Automatische Wiedergabe starten" : "Automatische Wiedergabe pausieren"}>
-            {isPaused ? "▶" : "Ⅱ"}
-          </button>
         </div>
       </header>
 
@@ -89,17 +79,10 @@ export default function Home() {
           {current.tag && <div className="slide-tag">{current.tag}</div>}
         </div>
 
-        {current.layout === "gallery" ? (
-          <div className="photo-grid" key={`photo-${current.id}`}>
-            {photos.map((photo, index) => <div className={`gallery-photo gallery-photo--${index + 1}`} key={photo.src}><img src={photo.src} alt={photo.alt} /></div>)}
-            <div className="photo-caption"><span>Momente, die bleiben</span><span>{current.year ?? `0${active + 1}`}</span></div>
-          </div>
-        ) : (
-          <div className="photo-frame" key={`photo-${current.id}`}>
-            <img src={current.image} alt={current.imageAlt} />
-            <div className="photo-caption"><span>Momente, die bleiben</span><span>{current.year ?? `0${active + 1}`}</span></div>
-          </div>
-        )}
+        <div className={`photo-collage photo-collage--${Math.min(photos.length, 6)}`} key={`photo-${current.id}`}>
+          {photos.map((photo, index) => <div className="gallery-photo" key={`${photo.src}-${index}`}><img src={photo.src} alt={photo.alt} /></div>)}
+          <div className="photo-caption"><span>Momente, die bleiben</span><span>{current.year ?? `0${active + 1}`}</span></div>
+        </div>
       </section>
 
       <footer className="controls">
