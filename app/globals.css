@@ -28,16 +28,21 @@ h1 { max-width: 700px; margin: 0; font-family: 'Playfair Display', Georgia, seri
 .subtitle { max-width: 410px; margin: 31px 0 0; color: rgba(247,244,238,.9); font-family: 'Playfair Display', Georgia, serif; font-size: clamp(18px, 1.8vw, 25px); line-height: 1.18; }
 .body-copy { max-width: 385px; margin: 18px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
 .slide-tag { display: inline-flex; margin-top: 37px; padding: 9px 13px; border: 1px solid rgba(247,244,238,.24); color: rgba(247,244,238,.68); font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
-.photo-frame { position: relative; z-index: 1; align-self: center; width: 100%; aspect-ratio: .79; max-height: 70vh; overflow: hidden; animation: photo-in 1.05s cubic-bezier(.22, 1, .36, 1) both; box-shadow: 0 34px 70px rgba(0,0,0,.32); }
-.photo-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.08), transparent 35%, rgba(0,0,0,.5)); pointer-events: none; }
-.photo-frame img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); animation: slow-zoom 12s ease-out both; }
-.photo-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr .75fr; grid-template-rows: 1fr 1fr; gap: 12px; width: 100%; aspect-ratio: .95; max-height: 70vh; animation: photo-in 1.05s cubic-bezier(.22, 1, .36, 1) both; }
-.gallery-photo { position: relative; overflow: hidden; box-shadow: 0 25px 55px rgba(0,0,0,.28); }
-.gallery-photo--1 { grid-row: 1 / 3; transform: translateY(13px) rotate(-2.2deg); }
-.gallery-photo--2 { transform: translateY(-10px) rotate(2.4deg); }
-.gallery-photo--3 { transform: translateY(-1px) rotate(1deg); }
+.photo-collage { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; gap: 12px; align-self: center; width: 100%; aspect-ratio: .95; max-height: 70vh; animation: photo-in 1.05s cubic-bezier(.22, 1, .36, 1) both; }
+.gallery-photo { position: relative; min-height: 0; overflow: hidden; box-shadow: 0 25px 55px rgba(0,0,0,.28); }
+.gallery-photo:first-child { transform: translateY(9px) rotate(-1.6deg); }
+.gallery-photo:nth-child(2) { transform: translateY(-8px) rotate(1.7deg); }
+.gallery-photo:nth-child(3) { transform: translateY(3px) rotate(.7deg); }
+.photo-collage--1 { grid-template-columns: 1fr; }
+.photo-collage--2 { grid-template-columns: 1fr 1fr; }
+.photo-collage--3 { grid-template-columns: 1.25fr .75fr; grid-template-rows: 1fr 1fr; }
+.photo-collage--3 .gallery-photo:first-child { grid-row: 1 / 3; }
+.photo-collage--4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.photo-collage--5, .photo-collage--6 { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.photo-collage--5 .gallery-photo:first-child, .photo-collage--6 .gallery-photo:first-child { grid-row: 1 / 3; }
+.photo-collage--5 .gallery-photo:first-child { grid-column: 1 / 2; }
 .gallery-photo img { width: 100%; height: 100%; object-fit: cover; animation: slow-zoom 12s ease-out both; }
-.photo-grid .photo-caption { z-index: 3; }
+.photo-collage .photo-caption { z-index: 3; }
 .photo-caption { position: absolute; right: 20px; bottom: 17px; left: 20px; z-index: 2; display: flex; justify-content: space-between; color: rgba(255,255,255,.72); font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
 .controls { position: absolute; right: clamp(24px, 5vw, 78px); bottom: 30px; left: clamp(24px, 5vw, 78px); z-index: 4; display: flex; align-items: center; gap: 16px; }
 .arrow-button { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; font-size: 18px; transition: border-color .2s ease, background .2s ease, opacity .2s ease; }
@@ -49,9 +54,9 @@ h1 { max-width: 700px; margin: 0; font-family: 'Playfair Display', Georgia, seri
 .hint { margin-left: auto; color: rgba(247,244,238,.4); font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
 
 .presentation--opening .slide-stage, .presentation--closing .slide-stage { grid-template-columns: minmax(300px, .8fr) minmax(380px, 39vw); }
-.presentation--opening .photo-frame, .presentation--closing .photo-frame { aspect-ratio: 1.04; transform: rotate(2deg); }
-.presentation--opening .photo-frame img, .presentation--closing .photo-frame img { filter: saturate(.75); }
-.presentation--gallery .photo-grid { aspect-ratio: 1.05; }
+.presentation--opening .photo-collage, .presentation--closing .photo-collage { aspect-ratio: 1.04; transform: rotate(1deg); }
+.presentation--opening .gallery-photo img, .presentation--closing .gallery-photo img { filter: saturate(.75); }
+.presentation--gallery .photo-collage { aspect-ratio: 1.05; }
 
 @keyframes copy-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes photo-in { from { opacity: 0; transform: translateY(18px) scale(.96) rotate(0deg); } to { opacity: 1; transform: translateY(0) scale(1) rotate(var(--photo-rotation, 0deg)); } }
@@ -67,9 +72,7 @@ h1 { max-width: 700px; margin: 0; font-family: 'Playfair Display', Georgia, seri
   .subtitle { margin-top: 20px; font-size: 19px; }
   .body-copy { margin-top: 12px; font-size: 13px; }
   .slide-tag { margin-top: 20px; }
-  .photo-frame, .photo-grid, .presentation--opening .photo-frame, .presentation--closing .photo-frame { flex: 0 1 auto; width: 75%; max-height: 30vh; min-height: 180px; align-self: flex-end; aspect-ratio: 1.1; }
-  .gallery-photo--1 { transform: translateY(8px) rotate(-1deg); }
-  .gallery-photo--2 { transform: translateY(-5px) rotate(1.2deg); }
+  .photo-collage, .presentation--opening .photo-collage, .presentation--closing .photo-collage { flex: 0 1 auto; width: 75%; max-height: 30vh; min-height: 180px; align-self: flex-end; aspect-ratio: 1.1; }
   .controls { right: 20px; bottom: 21px; left: 20px; }
   .hint { display: none; }
   .progress { gap: 4px; margin: 0 3px; }
